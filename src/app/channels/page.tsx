@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { BottomNav } from "@/components/bottom-nav";
 
 interface Channel {
   id: string;
@@ -49,32 +50,32 @@ export default function ChannelsPage() {
 
   return (
     <>
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+      <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">Каналы</h1>
-            <p className="text-sm text-gray-500">
+            <h1 className="text-lg font-bold text-gray-900 sm:text-xl">Каналы</h1>
+            <p className="hidden text-sm text-gray-500 sm:block">
               Управляйте подписками на Telegram-каналы
             </p>
           </div>
-          <a href="/" className="text-sm text-gray-600 hover:text-gray-900">
+          <a href="/" className="hidden text-sm text-gray-600 hover:text-gray-900 sm:block">
             ← Дайджест
           </a>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl space-y-6 p-4 sm:p-6">
+      <main className="mx-auto max-w-4xl space-y-4 p-4 pb-24 sm:space-y-6 sm:p-6 sm:pb-6">
         <form onSubmit={addChannel} className="flex gap-2">
           <input
             type="text"
-            placeholder="@username или ссылка на канал"
+            placeholder="@username или ссылка"
             value={newChannel}
             onChange={(e) => setNewChannel(e.target.value)}
-            className="flex-1 rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+            className="flex-1 rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
           />
           <button
             type="submit"
-            className="rounded-lg bg-gray-900 px-4 py-2 text-sm font-medium text-white hover:bg-gray-700"
+            className="rounded-lg bg-gray-900 px-4 py-2.5 text-sm font-medium text-white active:bg-gray-700 sm:hover:bg-gray-700"
           >
             Добавить
           </button>
@@ -84,25 +85,25 @@ export default function ChannelsPage() {
           {channels.map((ch) => (
             <div
               key={ch.id}
-              className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-4"
+              className="flex items-center justify-between rounded-lg border border-gray-200 bg-white p-3.5 sm:p-4"
             >
-              <div>
-                <p className="font-medium text-gray-900">{ch.name}</p>
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-medium text-gray-900">{ch.name}</p>
                 <a
                   href={ch.telegram_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm text-blue-600 hover:underline"
+                  className="text-sm text-blue-600"
                 >
                   @{ch.username}
                 </a>
               </div>
               <button
                 onClick={() => toggleSubscription(ch.id)}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+                className={`ml-3 shrink-0 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   ch.subscribed
-                    ? "bg-red-50 text-red-600 hover:bg-red-100"
-                    : "bg-blue-50 text-blue-600 hover:bg-blue-100"
+                    ? "bg-red-50 text-red-600 active:bg-red-100"
+                    : "bg-blue-50 text-blue-600 active:bg-blue-100"
                 }`}
               >
                 {ch.subscribed ? "Отписаться" : "Подписаться"}
@@ -111,6 +112,7 @@ export default function ChannelsPage() {
           ))}
         </div>
       </main>
+      <BottomNav active="channels" />
     </>
   );
 }

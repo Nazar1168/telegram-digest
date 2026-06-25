@@ -1,19 +1,20 @@
 import { Dashboard } from "@/components/dashboard";
+import { BottomNav } from "@/components/bottom-nav";
 
 export default function Home() {
   return (
     <>
-      <header className="border-b border-gray-200 bg-white">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-4 sm:px-6">
+      <header className="sticky top-0 z-10 border-b border-gray-200 bg-white/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
           <div>
-            <h1 className="text-xl font-bold text-gray-900">
-              Telegram Morning Digest
+            <h1 className="text-lg font-bold text-gray-900 sm:text-xl">
+              TM Digest
             </h1>
-            <p className="text-sm text-gray-500">
+            <p className="hidden text-sm text-gray-500 sm:block">
               AI-сводка ваших Telegram-каналов
             </p>
           </div>
-          <nav className="flex items-center gap-3">
+          <nav className="hidden items-center gap-3 sm:flex">
             <a
               href="/channels"
               className="text-sm text-gray-600 hover:text-gray-900"
@@ -29,9 +30,10 @@ export default function Home() {
           </nav>
         </div>
       </header>
-      <main className="flex-1 bg-gray-50">
+      <main className="flex-1 bg-gray-50 pb-20 sm:pb-6">
         <Dashboard />
       </main>
+      <BottomNav active="home" />
     </>
   );
 }
